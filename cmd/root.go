@@ -62,7 +62,7 @@ var (
 	}
 	cfgFile        string
 	source         string
-	shutdownEngine func()
+	shutdownEngine func() = func() {}
 	bCnt           string
 	sCnt           string
 	sBlock         string
@@ -99,7 +99,6 @@ rectangle of a given size.`,
 // appropriately.  This is called by main.main(). It only needs to happen once
 // vc xto the rootCmd.
 func Execute() {
-	shutdownEngine = func() {}
 	cobra.CheckErr(rootCmd.Execute())
 	shutdownEngine()
 }
@@ -132,7 +131,7 @@ able are:
                but a true random number generator.
                It is slower than the other sources, 
                but it is more secure.`)
-	rootCmd.PersistentFlags().StringVarP(&outputFileName, "outputFile", "o", "-", `Name of the file containing the generated (pseudo)
+	rootCmd.PersistentFlags().StringVarP(&outputFileName, "outputFile", "o", "", `Name of the file containing the generated (pseudo)
 -random data.`)
 
 	// Extract version information from the stored build information.
@@ -287,21 +286,40 @@ getOutputFiles will return the output file to use while generating the
 random data.  If an output file names was given, then that file will be
 opened.  Otherwise stdout is used.
 */
-func getOutputFile() (*os.File, error) {
+func getOutputFile(ext ...string) (*os.File, error) {
 	var err error = nil
-	var fout *os.File
+	var fOut *os.File
 
-	if len(outputFileName) > 0 {
-		if outputFileName == "-" {
-			fout = os.Stdout
+	ofName := getOutputFileName(ext...)
+	if len(ofName) > 0 {
+		if ofName == "-" {
+			fOut = os.Stdout
 		} else {
-			fout, err = os.Create(outputFileName)
+			fOut, err = os.Create(ofName)
 		}
 	} else {
-		fout = os.Stdout
+		fOut = os.Stdout
 	}
 
-	return fout, err
+	return fOut, err
+}
+
+func getOutputFileName(ext ...string) string {
+	var period string = ""
+
+	if len(outputFileName) == 0 || len(ext) == 0 {
+		return outputFileName
+	}
+	if !strings.HasPrefix(ext[0], ".") {
+		period = "."
+	}
+
+	fExt := filepath.Ext(outputFileName)
+	if strings.EqualFold(fExt, ext[0]) {
+		return outputFileName
+	}
+
+	return fmt.Sprintf("%s%s%s", outputFileName, period, ext[0])
 }
 
 // generateRandomStream writes the (pseudo)random data generate by the source

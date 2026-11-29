@@ -2,4 +2,5 @@ genRandom*
 .vscode/*
 assets/*
 *.out
+*.png
 
