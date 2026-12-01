@@ -162,6 +162,7 @@ func generatePoints(args []string) {
 		y1 := int(y + BORDER)
 		dc.SetPixel(x1, y1)
 	}
+	fmt.Fprintf(os.Stderr, "Points Written: %d\n", pixelCnt)
 	if err := dc.LoadFontFace(font.Filename, 20); err != nil {
 		panic(err)
 	}
