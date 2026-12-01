@@ -80,8 +80,8 @@ Generate a stream of (pseudo-)random ASCII '0' and '1' characters.
       --blocks=N string   Write N blocks. (default "1")
       --bs=BYTES string   Write up to BYTES bytes at a time.
                           N and BYTES may be followed by the following multiplicative suffixes: c=1,
-                          w=2, b=512, K=1000, KB=1024, M=1000*1000, MB=1024*1024, G=1000*1000*1000,
-                          GB=1024*1024*1024, and so on for T, P, E, Z, Y. (default "512")
+                          w=2, b=512, K=1024, KB=1000, M=1024*1024, MB=1000*1000, G=1024*1024*1024,
+                          GB=1000*1000*1000, and so on for T, P, E, Z, Y. (default "512")
   -h, --help              help for binary
  ```
 
@@ -128,8 +128,8 @@ Generate a stream of (pseudo-)random bytes.
       --blocks=N string   Write N blocks. (default "1")
       --bs=BYTES string   Write up to BYTES bytes at a time.
                           N and BYTES may be followed by the following multiplicative suffixes: c=1,
-                          w=2, b=512, K=1000, KB=1024, M=1000*1000, MB=1024*1024, G=1000*1000*1000,
-                          GB=1024*1024*1024, and so on for T, P, E, Z, Y. (default "512")
+                          w=2, b=512, K=1024, KB=1000, M=1024*1024, MB=1000*1000, G=1024*1024*1024,
+                          GB=1000*1000*1000, and so on for T, P, E, Z, Y. (default "512")
   -h, --help              help for data
 ```
 
@@ -166,8 +166,8 @@ Generate a stream of (pseudo-)random hexadecimal encoded bytes.
       --blocks=N string   Write N blocks. (default "1")
       --bs=BYTES string   Write up to BYTES bytes at a time.
                           N and BYTES may be followed by the following multiplicative suffixes: c=1,
-                          w=2, b=512, K=1000, KB=1024, M=1000*1000, MB=1024*1024, G=1000*1000*1000,
-                          GB=1024*1024*1024, and so on for T, P, E, Z, Y. (default "512")
+                          w=2, b=512, K=1024, KB=1000, M=1024*1024, MB=1000*1000, G=1024*1024*1024,
+                          GB=1000*1000*1000, and so on for T, P, E, Z, Y. (default "512")
   -h, --help              help for hex
 ```
 
@@ -187,8 +187,8 @@ Generate a stream of (pseudo-)random hexadecimal encoded bytes.
       --blocks=N string   Write N blocks. (default "1")
       --bs=BYTES string   Write up to BYTES bytes at a time.
                           N and BYTES may be followed by the following multiplicative suffixes: c=1,
-                          w=2, b=512, K=1000, KB=1024, M=1000*1000, MB=1024*1024, G=1000*1000*1000,
-                          GB=1024*1024*1024, and so on for T, P, E, Z, Y. (default "512")
+                          w=2, b=512, K=1024, KB=1000, M=1024*1024, MB=1000*1000, G=1024*1024*1024,
+                          GB=1000*1000*1000, and so on for T, P, E, Z, Y. (default "512")
   -h, --help              help for hex
 ```
 
